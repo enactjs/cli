@@ -163,13 +163,9 @@ function installFromNPM (target, name = normalizeName(path.basename(target).repl
 			} else {
 				const tarball = fs.readdirSync(tempDir).filter(f => f.endsWith('.tgz'))[0];
 				if (tarball) {
-					tar.x({file: path.join(tempDir, tarball), cwd: tempDir}, [], err => {
-						if (err) {
-							reject(new Error(`Tarball extraction failure.\n${err.message}`));
-						} else {
-							resolve();
-						}
-					});
+					tar.x({file: path.join(tempDir, tarball), cwd: tempDir})
+						.then(() => resolve())
+						.catch(err => reject(new Error(`Tarball extraction failure.\n${err.message}`)));
 				} else {
 					reject(new Error(`Failed to download npm package ${target} from registry.`));
 				}
@@ -280,9 +276,10 @@ function api ({action, target, name} = {}) {
 					console.log('Template successfully set as default.');
 				});
 				break;
-			case 'list':
-				doList();
-				break;
+				case 'list':
+					doList();
+					actionPromise = Promise.resolve();
+					break;
 			default:
 				actionPromise = Promise.reject(new Error(`Invalid template action: ${action}.`));
 				break;
