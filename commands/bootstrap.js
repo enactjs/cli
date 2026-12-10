@@ -162,14 +162,6 @@ function api ({
 			}
 		})
 		.then(() => {
-			// For npm workspaces (monorepo), link packages globally so themes can use them
-			// This replaces the old `lerna exec -- npm link` behavior
-			if (base && pkg.meta.workspaces) {
-				console.log('Linking workspace packages globally for', pkg.meta.name);
-				return npmExec(['link', '--workspaces'], pkg.path, loglevel).then(newline);
-			}
-		})
-		.then(() => {
 			// Run bootstrap npm command if present, otherwise attempt to detect
 			// and install desired child packages (sampler, samples, etc.)
 			const {scripts = {}} = pkg.meta;
