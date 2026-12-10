@@ -27,7 +27,8 @@ const globals = {
 	ILIB_BASE_PATH: iLibDirs.find(f => fs.existsSync(path.join(app.context, f))) ||
 		(() => {
 			try {
-				return path.relative(app.context, path.dirname(require.resolve('ilib/package.json', {paths: [app.context]}))).replace(/\\/g, '/');
+				const ilibDir = path.dirname(require.resolve('ilib/package.json', {paths: [app.context]}));
+				return path.relative(app.context, ilibDir).replace(/\\/g, '/');
 			} catch {
 				return iLibDirs[1];
 			}
