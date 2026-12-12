@@ -27,19 +27,19 @@ if (
 process.on('uncaughtException', err => console.error(err.stack));
 
 // Write UTF-8 BOM for Windows PowerShell ISE
-if (process.platform === 'win32' && process.title === 'Windows PowerShell ISE') console.log('\ufeff');
+if (process.platform === 'win32' && process.title === 'Windows PowerShell ISE') console.log('﻿');
 
 // Handle tasks/arguments
 if (process.argv.indexOf('-v') >= 0 || process.argv.indexOf('--version') >= 0) {
 	import('chalk').then(({default: chalk}) => {
 		// Enact-CLI ascii art title
-		const title = `                                               
-    ┌─┐┌┐┌┌─┐┌─┐┌┬┐  ┌─┐┬  ┬    ▐██▄▄    ▄▄██▌ 
-    │  ││││ ││   │   │  │  │    ▐██▀██████▀▀   
-    ├┤ │││├─┤│   │ ──│  │  │    ▐██▄▄ ▀▀ ▄▄    
-    │  ││││ ││   │   │  │  │    ▐██▀██████▀    
-    └─┘┘└┘┴ ┴└─┘ ┴   └─┘┴─┘┴    ▐██▄▄ ▀▀ ▄▄██▌ 
-    ────────────────────────      ▀▀██████▀▀   
+		const title = `
+    ┌─┐┌┐┌┌─┐┌─┐┌┬┐  ┌─┐┬  ┬    ▐██▄▄    ▄▄██▌
+    │  ││││ ││   │   │  │  │    ▐██▀██████▀▀
+    ├┤ │││├─┤│   │ ──│  │  │    ▐██▄▄ ▀▀ ▄▄
+    │  ││││ ││   │   │  │  │    ▐██▀██████▀
+    └─┘┘└┘┴ ┴└─┘ ┴   └─┘┴─┘┴    ▐██▄▄ ▀▀ ▄▄██▌
+    ────────────────────────      ▀▀██████▀▀
                                       ▀▀       `;
 		// Add colour to the logo
 		const colourTitle = title
@@ -69,13 +69,9 @@ if (process.argv.indexOf('-v') >= 0 || process.argv.indexOf('--version') >= 0) {
 		case 'serve':
 		case 'transpile':
 		case 'pack':
-		case 'clean':
-		case 'info':
 		case 'test':
-		case 'eject':
 		case 'template':
-		case 'lint':
-		case 'license': {
+		case 'lint': {
 			const task = require('../commands/' + command).cli;
 			task(process.argv.slice(3));
 			break;
@@ -94,10 +90,7 @@ if (process.argv.indexOf('-v') >= 0 || process.argv.indexOf('--version') >= 0) {
 				console.log('    test              Test specs runner');
 				console.log('    transpile         Transpile to ES5');
 				console.log('    template          Manage Enact templates');
-				console.log('    license           Detect all used licenses');
 				console.log('    lint              Lint source code');
-				console.log('    clean             Clean build directory');
-				console.log('    eject             Eject to standalone app');
 				console.log();
 				console.log(`  Refer to each command's ${chalk.cyan('--help')} for more details.`);
 				console.log();
