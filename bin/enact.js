@@ -27,7 +27,7 @@ if (
 process.on('uncaughtException', err => console.error(err.stack));
 
 // Write UTF-8 BOM for Windows PowerShell ISE
-if (process.platform === 'win32' && process.title === 'Windows PowerShell ISE') console.log('﻿');
+if (process.platform === 'win32' && process.title === 'Windows PowerShell ISE') console.log('\ufeff');
 
 // Handle tasks/arguments
 if (process.argv.indexOf('-v') >= 0 || process.argv.indexOf('--version') >= 0) {
