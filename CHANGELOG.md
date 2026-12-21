@@ -1,3 +1,9 @@
+## unreleased
+
+### test
+
+* Fixed jest config to support npm workspaces where ilib may be hoisted to a parent node_modules directory.
+
 ## 7.4.0 (November 9, 2026)
 
 * Updated dependencies, including major updates to `chalk` (v6), `dotenv` (v18), `dotenv-expand` (v1000), `validate-npm-package-name` (v8), `@testing-library/jest-dom` (v7), `less-loader` (v13), `sass-loader` (v17), and `postcss-preset-env` (v11).
