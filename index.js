@@ -15,11 +15,8 @@ exportAPIs([
 	'bootstrap',
 	'pack',
 	'serve',
-	'clean',
 	'lint',
 	'test',
-	'eject',
 	'template',
-	'transpile',
-	'license'
+	'transpile'
 ]);

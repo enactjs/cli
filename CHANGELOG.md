@@ -1,5 +1,14 @@
 ## unreleased
 
+### clean, eject, info, license
+
+* Removed unused CLI commands to make the CLI lightweight:
+  - `enact clean`: Users can use `rm -rf dist build` directly
+  - `enact info`: Users can check `package.json` directly
+  - `enact license`: Not used in build process, can use external tools like `license-checker`
+  - `enact eject`: No plan to use
+* Removed `license-checker-rseidelsohn` dependency (was only used by the deleted license command)
+
 ### test
 
 * Fixed jest config to support npm workspaces where ilib may be hoisted to a parent node_modules directory.
