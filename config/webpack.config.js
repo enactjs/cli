@@ -340,7 +340,7 @@ module.exports = function (
 			path: path.resolve('./dist'),
 			// Allow assets to be written outside of the output path (e.g., relative paths with '..')
 			// This is needed for samples that reference assets from parent directories
-			allowedOutside: true,
+			allowOutside: true,
 			// Generated JS file names (with nested folders).
 			// There will be one main bundle, and one file per asynchronous chunk.
 			// We don't currently advertise code splitting but Webpack supports it.
