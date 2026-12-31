@@ -1,4 +1,4 @@
-## unreleased
+## 7.4.1 (December 31, 2026)
 
 ### test
 
