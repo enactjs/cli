@@ -45,8 +45,8 @@
   "dependencies": {
     "@babel/plugin-transform-modules-commonjs": "^8.1.5",
     "@daltontan/postcss-import-json": "^1.1.1",
-    "@enact/dev-utils": "^7.1.0",
-    "@enact/template-limestone": "1.0.0",
+    "@enact/dev-utils": "^7.1.1",
+    "@enact/template-limestone": "1.0.1",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.6.3",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
@@ -55,7 +55,7 @@
     "babel-loader": "^10.1.1",
     "babel-plugin-dynamic-import-node": "^2.3.3",
     "babel-plugin-transform-rename-import": "^2.3.0",
-    "babel-preset-enact": "^1.0.1",
+    "babel-preset-enact": "^1.0.2",
     "case-sensitive-paths-webpack-plugin": "^2.4.0",
     "chalk": "^6.0.1",
     "core-js": "3.22.8",
@@ -65,13 +65,13 @@
     "dotenv": "^18.0.10",
     "dotenv-expand": "^1000.0.0",
     "eslint": "^10.17.0",
-    "eslint-config-enact": "^6.0.0",
+    "eslint-config-enact": "^6.0.1",
     "eslint-webpack-plugin": "^6.0.0",
     "expose-loader": "^5.0.1",
     "file-loader": "^6.2.0",
     "filesize": "^11.0.44",
     "fs-extra": "^11.4.1",
-    "glob": "^14.0.4",
+    "glob": "^15.0.20",
     "global-modules": "^2.0.0",
     "html-webpack-plugin": "^5.6.8",
     "identity-obj-proxy": "^3.0.0",
@@ -126,10 +126,14 @@
   "overrides": {
     "uuid": "^11.1.1",
     "minimatch": "^11.0.1",
-    "glob": "$glob",
+    "glob": "^15.0.20",
     "babel-preset-current-node-syntax": {
       "@babel/core": "^8.0.0"
-    }
+    },
+    "css-what": "^8.0.0",
+    "domutils": "^4.0.3",
+    "html-minifier-terser": "^8.0.0",
+    "elliptic": "^6.6.1"
   },
   "devDependencies": {
     "eslint-config-prettier": "^10.2.0",
